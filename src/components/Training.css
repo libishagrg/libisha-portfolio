@@ -1,0 +1,98 @@
+.training-card {
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.training-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.training-head h3 {
+  font-size: 1.2rem;
+}
+
+.training-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.training-org {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.training-summary {
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+/* Timeline: vertical line with numbered markers, two columns on wide screens */
+.timeline {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 2.5rem;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 1.1rem;
+  top: 2.4rem;
+  bottom: 0.2rem;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline-marker {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 1px solid rgba(139, 155, 255, 0.4);
+  background: var(--bg-alt);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.timeline-item h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+.timeline-item p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .training-card {
+    padding: 1.5rem;
+  }
+
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+}

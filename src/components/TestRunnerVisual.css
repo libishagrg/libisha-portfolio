@@ -1,0 +1,125 @@
+.runner {
+  position: relative;
+  padding-bottom: 3rem;
+}
+
+.runner-window {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.runner-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: #0d1529;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot.red { background: #ff5f57; }
+.dot.yellow { background: #febc2e; }
+.dot.green { background: #28c840; }
+
+.runner-file {
+  margin-left: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.runner-body {
+  padding: 1.25rem 1.25rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.runner-suite {
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.runner-test {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  color: var(--muted);
+  opacity: 0;
+  animation: testIn 0.4s ease forwards;
+}
+
+.runner-test.pass svg { color: var(--success); flex-shrink: 0; }
+.runner-test.fail svg { color: var(--danger); flex-shrink: 0; }
+.runner-test.fail span { color: var(--danger); }
+
+@keyframes testIn {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.runner-summary {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--border);
+}
+
+.runner-summary .pass { color: var(--success); }
+.runner-summary .fail { color: var(--danger); }
+
+/* Floating bug ticket */
+.bug-card {
+  position: absolute;
+  right: -0.5rem;
+  bottom: 0;
+  width: min(280px, 80%);
+  padding: 0.9rem 1rem;
+  background: #141d36;
+  border: 1px solid rgba(255, 122, 133, 0.35);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+}
+
+.bug-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--danger);
+  margin-bottom: 0.4rem;
+}
+
+.bug-priority {
+  margin-left: auto;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 122, 133, 0.12);
+}
+
+.bug-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.bug-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  .runner-body { font-size: 0.75rem; }
+  .bug-card { right: 0; }
+}
